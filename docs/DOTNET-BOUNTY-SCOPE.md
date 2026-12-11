@@ -1,16 +1,24 @@
 # .NET Bug Bounty — Verified Scope Reference
 
-Compiled 2026-12-11 from primary sources. **Verify before submitting** — scope changes.
+**Verified 2026-12-11** against primary sources. Scope changes; re-check before submitting.
 
-Sources:
-- Program page: https://www.microsoft.com/en-us/msrc/bounty-dot-net-core (last revised 2026-10-20)
-- Support/EOL data: `dotnet/core` → `release-notes/releases-index.json`
-- Preview-feature scope: https://github.com/dotnet/core/blob/main/bug-bounty-preview-scopes.md
-- Component repo list: `dotnet/dotnet` → `src/source-mappings.json` (the .NET VMR)
+| Source | What it settles | State on 2026-12-11 |
+|---|---|---|
+| https://www.microsoft.com/en-us/msrc/bounty-dot-net-core | The program terms | Last revised **2026-10-20** |
+| `dotnet/core` → `release-notes/releases-index.json` | Which versions are "supported" | 11.0.1 + 10.0.16 released 2026-12-08 |
+| `dotnet/core` → `bug-bounty-preview-scopes.md` | In-scope preview features | **Stale** (see below) |
+| `dotnet/dotnet` → `src/source-mappings.json`, `src/source-manifest.json` | Which repos and commits make up the product | 22 component repos; exact shipped commits |
+| NuGet package `.nuspec` `<repository commit=…>` | Which commit a shipped package was built from | Used for ASP.NET Core 2.3 |
+
+Program page revision history: 2015-10-20 launch · 2016-06-07 RTM/RC program · 2018-10-16 GitHub links ·
+2020-11-20 .NET 5 naming · 2021-11-23 preview features added · 2025-07-31 scope + awards expanded ·
+2025-12-11 award amounts updated · 2026-04-07 Getting Started updated · **2026-10-20** awards section now
+references "Requirements for Complete Vulnerability Reports".
 
 ## Awards
 
-$500 – $40,000 USD. Paid on *Critical* or *Important* severity only; Moderate/Low pay $0.
+$500 – $40,000 USD (more at Microsoft's discretion). Only *Critical* or *Important* pay; Moderate/Low pay $0.
+Only the single highest qualifying award is paid per report.
 
 | Impact | Critical (complete / incomplete) | Important (complete / incomplete) |
 |---|---|---|
@@ -20,112 +28,131 @@ $500 – $40,000 USD. Paid on *Critical* or *Important* severity only; Moderate/
 | Remote Denial of Service | $20,000 / $2,000 | $10,000 / $1,000 |
 | Spoofing / Tampering | $10,000 / $1,000 | $5,000 / $500 |
 | Information Disclosure | $10,000 / $1,000 | $5,000 / $500 |
-| Insecure docs or samples | $10,000 / $1,000 | $5,000 / $500 |
+| Insecure documentation or samples | $10,000 / $1,000 | $5,000 / $500 |
 
-Note: the MSRC *Bounty Programs* summary table still shows ".NET — up to $15,000", contradicting
-the $40,000 on the program page itself. The program page is the more specific, more recently
-revised source. Treat the discrepancy as unresolved.
+Report completeness is a 10x multiplier. Unresolved: MSRC's *Bounty Programs* summary table still says
+".NET — up to $15,000"; the program page itself says $40,000 and is the more specific source.
 
-## IN SCOPE
+## IN SCOPE — the seven items, and what each maps to on disk
 
-1. **Current, supported versions of .NET and ASP.NET Core.**
-2. **Latest ASP.NET Core 2.x running on .NET Framework** — the only .NET Framework-hosted item in scope.
-3. **Release candidates** for upcoming .NET versions.
-4. **.NET and ASP.NET Core templates**, for currently supported versions.
-5. **GitHub Actions** in the associated .NET / ASP.NET Core repositories (i.e. each repo's `.github/workflows`).
-6. **Documentation and samples** on `learn.microsoft.com/dotnet/` for supported versions.
-7. **Preview features** listed in `bug-bounty-preview-scopes.md`.
+### 1. Current, supported versions of .NET and ASP.NET Core
 
-### What "supported" means as of 2026-12-11
-
-| Channel | Latest release | SDK | Status | EOL |
+| Channel | Latest release | SDK | Support | EOL |
 |---|---|---|---|---|
-| **11.0** | 11.0.1 (2026-12-08) | 11.0.101 | **active — IN SCOPE** | 2028-11-14 |
-| **10.0 (LTS)** | 10.0.16 (2026-12-08) | 10.0.405 | **active — IN SCOPE** | 2028-11-14 |
-| 9.0 | 9.0.23 | 9.0.321 | EOL | 2026-11-10 |
-| 8.0 | 8.0.34 | 8.0.428 | EOL | 2026-11-10 |
-| ≤ 7.0 | — | — | EOL | — |
+| **11.0** (STS) | **11.0.1** (2026-12-08) | 11.0.101 | **active — IN SCOPE** | 2028-11-14 |
+| **10.0** (LTS) | **10.0.16** (2026-12-08) | 10.0.405 | **active — IN SCOPE** | 2028-11-14 |
+| 9.0 | 9.0.23 | 9.0.321 | EOL 2026-11-10 | out |
+| 8.0 | 8.0.34 | 8.0.428 | EOL 2026-11-10 | out |
 
-**.NET 8 and 9 both went EOL on 2026-11-10.** Only **10.0** and **11.0** are in scope, plus the
-next version's RC. Research against `release/10.0` / `release/11.0` branches and `main`, not .NET 8/9.
+→ `dotnet-src/_shipped/net-11.0.1/` and `dotnet-src/_shipped/net-10.0.16/`: every component, pinned to the
+release tag or to the commit the VMR recorded for that build.
 
-Target branches: `release/11.0`, `release/10.0`, `main` (upcoming RC).
+### 2. The latest ASP.NET Core 2.x, running on .NET Framework
 
-**For item 2 (ASP.NET Core 2.x on .NET Framework): the branch is `aspnetcore` → `release/2.3`.**
-This was verified against the clone, not assumed. `release/2.1` and `release/2.2` no longer exist
-as branches in `dotnet/aspnetcore`; `release/2.3` is the only surviving 2.x branch and it is
-actively maintained — branded **2.3.15** (2026-11-11), with commits as recent as 2026-12-11.
-Recent commits on it are security-relevant, e.g. "Add switch to allow accepting literal # in
-request targets" and "Make FileBufferingReadStream lazily rent buffer". This is a narrow,
-low-traffic, in-scope surface that few researchers look at.
+The latest is **ASP.NET Core 2.3.15** (on NuGet). `release/2.1` and `release/2.2` no longer exist;
+`dotnet/aspnetcore` → `release/2.3` is the only 2.x line.
 
-### Preview features caveat
+- **The 2.3.15 source has not been published.** Its packages record that they were built from
+  `internal/release/2.3` @ `d5cedfee6208`, a commit that is not on public GitHub. Only some packages were
+  rebuilt for 2.3.15 (e.g. Http, Kestrel.Core, Mvc.Core; Http.Abstractions is still 2.3.14), so the
+  December change is most likely in those, and its source is not public yet.
+- Public `release/2.3` HEAD (`7e79681be2`) contains every *public* 2.3 build commit (2.3.0 – 2.3.14),
+  verified by ancestry. Because servicing only rebuilds changed packages, this one tree is the shipped
+  source of every public 2.3.x package.
+- **2.3 depends on .NET 8-era libraries**: `Microsoft.Extensions.*` 8.0.x, `System.Security.Cryptography.Xml`
+  8.0.5, `System.Formats.Asn1` 5.0.0, etc. .NET 8 is EOL, but a bug in that code that is reachable through
+  ASP.NET Core 2.3 on .NET Framework is arguably in scope via this item. Each exact version is pinned.
+- Third-party dependencies (`Newtonsoft.Json`, Roslyn 2.8, and `Microsoft.IdentityModel.*`, which falls
+  under the separate Microsoft Identity bounty) are not covered by this program.
 
-`bug-bounty-preview-scopes.md` was **last updated 2021-11-15** and still lists .NET 6 (HTTP/3 in
-Kestrel) and .NET 7 (none). It is stale and gives no current preview scope. Do not rely on it;
-ask MSRC if a preview feature matters to your report.
+→ `dotnet-src/_shipped/aspnetcore-2.3/`: the full `release/2.3` tree plus 10 sparse checkouts of the
+exact dependency commits (runtime 5.0/6.0/8.0.x, aspnetcore 8.0.11, maintenance-packages 5.1.0).
+165 packages resolved; full list in `DOTNET-SOURCE-MANIFEST.md`.
+
+### 3. Release candidates for upcoming .NET versions
+
+**None published.** As of 2026-12-11 `dotnet/core` has no `release-notes/12.0`; .NET 12 has no preview or
+RC. Daily builds, early betas and previews are explicitly out of scope, so `main` is out of scope until an
+RC ships.
+
+### 4. .NET and ASP.NET Core templates, for supported versions
+
+| Templates | Where (inside the pinned trees) |
+|---|---|
+| ASP.NET Core / Blazor / Web API / gRPC | `aspnetcore/src/ProjectTemplates` |
+| console, classlib, MSTest/xUnit/NUnit, item templates | `sdk/template_feed` |
+| Template engine | `templating` (10.0) → moved into `sdk` for 11.0 |
+| WinForms / WPF | `winforms`, `wpf` repos |
+
+### 5. GitHub Actions in the associated repositories
+
+The `.github/workflows/` directory of each repo (all present in the full clones). Note `aspnetcore` runs
+agentic workflows (`*.lock.yml` + `*.md`, e.g. `issue-triage-agent`) alongside ordinary ones.
+
+### 6. Documentation and samples on docs.microsoft.com / learn.microsoft.com/dotnet/
+
+**The content is awardable** ("Insecure documentation or samples", up to $10k). It's the docs *sites* that
+are out of scope. learn.microsoft.com publishes from each repo's **`live`** branch; `main` runs a
+few commits ahead.
+
+| Repo | Publishes to | Status |
+|---|---|---|
+| `dotnet/docs` | learn.microsoft.com/dotnet | core |
+| `dotnet/dotnet-api-docs` | learn.microsoft.com/dotnet/api | core |
+| `dotnet/AspNetCore.Docs` | learn.microsoft.com/aspnet/core | core |
+| `dotnet/AspNetCore.Docs.Samples` | samples for the above | core |
+| `dotnet/EntityFramework.Docs` | learn.microsoft.com/ef | core |
+| `dotnet/docs-desktop` | WinForms / WPF docs | core |
+| `dotnet/samples` | .NET samples | core |
+| `dotnet/blazor-samples` | Blazor samples | core |
+| `dotnet/docs-maui` | learn.microsoft.com/dotnet/maui | **borderline**: under the /dotnet/ path, but MAUI isn't named |
+| `dotnet/docs-aspire` | learn.microsoft.com/dotnet/aspire | **borderline**: same reasoning |
+
+→ `dotnet-src/_docs/`
+
+### 7. Preview features listed in `bug-bounty-preview-scopes.md`
+
+**No current preview scope exists.** The file's own text says "Last Updated: 2021-11-15" and still lists
+.NET 6 (HTTP/3 in Kestrel) as current and .NET 7 (none) as upcoming. Its only later git change
+(2023-04-05) updated links. Ask MSRC before relying on a preview feature.
 
 ## OUT OF SCOPE
 
 - Already publicly disclosed or already known to Microsoft.
-- **.NET Framework**, and ASP.NET on .NET Framework (WebForms, MVC) — except item 2 above.
-- Out-of-support .NET / .NET Core versions (so: 9.0, 8.0 and earlier, as of 2026-11-10).
-- Daily builds, early betas — anything not RTM or RC.
-- User-generated content.
-- Vulnerabilities requiring extensive or unlikely user interaction.
+- **.NET Framework** and ASP.NET on .NET Framework (WebForms, MVC). The one exception is item 2.
+- Out-of-support versions: **9.0, 8.0 and earlier** (EOL 2026-11-10).
+- Daily builds and early betas: anything not RTM or RC. That covers `main`, and the servicing-branch
+  commits past the release tags (see `_inscope/` below).
+- User-generated content; bugs needing extensive or unlikely user interaction.
 - Bugs that depend on disabling or not using built-in mitigations.
-- Low-impact CSRF.
-- Server-side information disclosure.
-- Platform technologies not unique to .NET (e.g. IIS, OpenSSL).
-- Subdomain takeover.
-- Third-party issues with no qualifying impact on the service.
+- Low-impact CSRF; server-side information disclosure; subdomain takeover.
+- Platform technology not unique to .NET (IIS, OpenSSL).
+- Third-party issues with no qualifying impact.
 - Training, documentation, samples and community forum **sites**.
 
 Out-of-scope reports may still qualify under the MSRC Standard Award Policy.
 
 ## Reporting
 
-Submit privately via the MSRC Researcher Portal: https://aka.ms/secure-at
-**GitHub issues do not qualify for the bounty** — a public issue burns the report.
-Reports must be *Critical* or *Important* and reproduce in an in-scope product.
-Report completeness changes the award by ~10x; see MSRC's "Requirements for Complete
-Vulnerability Reports".
+Report privately via the MSRC Researcher Portal (https://aka.ms/secure-at). **A GitHub issue does not
+qualify** and makes the bug public. Reports must be Critical or Important and must reproduce in an
+in-scope product. MSRC's Research Rules of Engagement apply.
 
-## Component repositories (from the VMR source mappings)
-
-The program page names no individual repos — it links only to github.com/dotnet. The 22 repos
-below are what actually compose the shipping .NET product, per `dotnet/dotnet`'s
-`src/source-mappings.json`:
-
-arcade · aspnetcore · cecil · command-line-api · deployment-tools · diagnostics · efcore ·
-fsharp · msbuild · NuGet.Client · roslyn · runtime · scenario-tests · sdk · source-build-assets ·
-sourcelink · symreader · vstest · xdt · winforms · wpf · windowsdesktop
-
-Also cloned (templates, shipped libraries, release metadata): `templating`, `extensions`,
-`razor`, `core`, plus `vmr-dotnet` (`dotnet/dotnet`, the Virtual Monolithic Repository — the
-unified tree Microsoft actually builds the product from; useful for seeing exactly which commit
-of each component shipped in a given release).
-
-## Layout on disk
+## Layout on disk (`dotnet-src/`, gitignored)
 
 ```
-dotnet-src/_shipped/net-11.0.1/    pinned to exactly what shipped in .NET 11.0.1   = IN scope  <-- read this
-dotnet-src/_shipped/net-10.0.16/   pinned to exactly what shipped in .NET 10.0.16  = IN scope  <-- read this
-dotnet-src/_inscope/<repo>/release-11-0, release-10-0   servicing branch HEADs      = NOT yet shipped
-dotnet-src/_inscope/aspnetcore/release-2-3              ASP.NET Core 2.3 (item 2)   = IN scope
-dotnet-src/<repo>/                 full clone, main checked out                    = OUT of scope
-dotnet-src/vmr-dotnet/             dotnet/dotnet unified product tree (VMR)
+_shipped/net-11.0.1/        exactly what shipped in .NET 11.0.1    IN scope  <-- research here
+_shipped/net-10.0.16/       exactly what shipped in .NET 10.0.16   IN scope  <-- research here
+_shipped/aspnetcore-2.3/    ASP.NET Core 2.3 + pinned deps         IN scope (item 2)
+_docs/<repo>/               documentation + samples source         IN scope (item 6)
+_inscope/<repo>/release-*   servicing branch HEADs                 NOT yet shipped
+<repo>/                     full clones, default branch (main)     OUT of scope (daily build)
+vmr-dotnet/                 dotnet/dotnet, the unified product tree
 ```
 
-**Reproduce against `_shipped/`.** The pins come from release tags (`v11.0.1`, `v10.0.16`) where a
-repo has them, and otherwise from the VMR's `src/source-manifest.json`, which records the exact commit
-of every component that went into a build.
+The servicing branches run *ahead* of the shipped tags (e.g. runtime's 10.0 VMR commit describes as
+`v10.0.16-34-g…`). That code hasn't been released. A bug that exists only there is out of scope, and a bug
+already *fixed* there is probably known to Microsoft, so check `_inscope/` before you report anything.
+Use `main` for history, diffing and patch-gap analysis.
 
-Verified while pinning: the servicing branches run *ahead* of the shipped tags — e.g. runtime's
-VMR-recorded commit for 10.0.1xx describes as `v10.0.16-34-g…`, and aspnetcore's for 11.0.1xx as
-`v11.0.1-15-g…`. Those extra commits have not been released. A bug present only there is an
-unreleased build, and a bug *fixed* there may already be known to Microsoft — check before you report.
-
-`main` checkouts are for history, diffing and patch-gap analysis only.
-
-See `DOTNET-SOURCE-MANIFEST.md` for every pinned commit.
+Every repo, commit and pin is listed in `DOTNET-SOURCE-MANIFEST.md`.
