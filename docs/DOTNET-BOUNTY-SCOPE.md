@@ -109,11 +109,23 @@ of each component shipped in a given release).
 ## Layout on disk
 
 ```
-dotnet-src/<repo>/            full clone, default branch (main) checked out  = OUT of scope
-dotnet-src/_inscope/<repo>/release-11-0/   worktree at origin/release/11.0   = IN scope
-dotnet-src/_inscope/<repo>/release-10-0/   worktree at origin/release/10.0   = IN scope
-dotnet-src/_inscope/aspnetcore/release-2-3/  worktree at origin/release/2.3  = IN scope (item 2)
+dotnet-src/_shipped/net-11.0.1/    pinned to exactly what shipped in .NET 11.0.1   = IN scope  <-- read this
+dotnet-src/_shipped/net-10.0.16/   pinned to exactly what shipped in .NET 10.0.16  = IN scope  <-- read this
+dotnet-src/_inscope/<repo>/release-11-0, release-10-0   servicing branch HEADs      = NOT yet shipped
+dotnet-src/_inscope/aspnetcore/release-2-3              ASP.NET Core 2.3 (item 2)   = IN scope
+dotnet-src/<repo>/                 full clone, main checked out                    = OUT of scope
+dotnet-src/vmr-dotnet/             dotnet/dotnet unified product tree (VMR)
 ```
 
-Read code under `_inscope/`. The `main` checkouts are there for history, diffing and
-patch-gap analysis, but a bug that only exists on `main` is an out-of-scope daily build.
+**Reproduce against `_shipped/`.** The pins come from release tags (`v11.0.1`, `v10.0.16`) where a
+repo has them, and otherwise from the VMR's `src/source-manifest.json`, which records the exact commit
+of every component that went into a build.
+
+Verified while pinning: the servicing branches run *ahead* of the shipped tags — e.g. runtime's
+VMR-recorded commit for 10.0.1xx describes as `v10.0.16-34-g…`, and aspnetcore's for 11.0.1xx as
+`v11.0.1-15-g…`. Those extra commits have not been released. A bug present only there is an
+unreleased build, and a bug *fixed* there may already be known to Microsoft — check before you report.
+
+`main` checkouts are for history, diffing and patch-gap analysis only.
+
+See `DOTNET-SOURCE-MANIFEST.md` for every pinned commit.
