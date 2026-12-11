@@ -1,1 +1,3 @@
 dotnet-src/
+# Unreported vulnerability research. This repo is PUBLIC: never commit findings.
+findings/
