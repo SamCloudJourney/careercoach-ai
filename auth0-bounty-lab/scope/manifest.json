@@ -1,0 +1,25 @@
+{
+  "program": "https://bugcrowd.com/engagements/auth0-okta",
+  "verified": "2026-12-27",
+  "group": "SDK Targets",
+  "in_scope": [
+    { "dir": "auth0.js", "repo": "auth0/auth0.js", "tag": "v10.3.0", "package": "npm:auth0-js" },
+    { "dir": "lock", "repo": "auth0/lock", "tag": "v15.0.2", "package": "npm:auth0-lock" },
+    { "dir": "auth0-spa-js", "repo": "auth0/auth0-spa-js", "tag": "v2.32.0", "package": "npm:@auth0/auth0-spa-js" },
+    { "dir": "auth0.net", "repo": "auth0/Auth0.Net", "tag": "7.51.0", "package": "nuget:Auth0.AuthenticationApi", "worktree": { "dir": "auth0.net-mgmt-10.8.0", "tag": "mgmt-10.8.0", "package": "nuget:Auth0.ManagementApi" } },
+    { "dir": "nextjs-auth0", "repo": "auth0/nextjs-auth0", "tag": "v4.35.0", "package": "npm:@auth0/nextjs-auth0" },
+    { "dir": "auth0-java", "repo": "auth0/auth0-java", "tag": "5.7.0", "package": "maven:com.auth0:auth0" },
+    { "dir": "react-native-auth0", "repo": "auth0/react-native-auth0", "tag": "v6.2.1", "package": "npm:react-native-auth0" },
+    { "dir": "auth0-php", "repo": "auth0/auth0-php", "tag": "9.9.0", "package": "packagist:auth0/auth0-php" }
+  ],
+  "shipped_dependencies_git": [
+    { "dir": "auth0-auth-js", "repo": "auth0/auth0-auth-js", "tag": "auth0-auth-js-v1.19.0", "used_by": "auth0-spa-js" },
+    { "dir": "auth0.android", "repo": "auth0/Auth0.Android", "tag": "4.3.2", "used_by": "react-native-auth0" },
+    { "dir": "auth0.swift", "repo": "auth0/Auth0.swift", "tag": "3.3.1", "used_by": "react-native-auth0" },
+    { "dir": "jwtdecode.swift", "repo": "auth0/JWTDecode.swift", "tag": "4.0.0", "used_by": "react-native-auth0" },
+    { "dir": "simplekeychain", "repo": "auth0/SimpleKeychain", "tag": "1.3.0", "used_by": "react-native-auth0" }
+  ],
+  "shipped_dependencies_maven": ["java-jwt:4.6.2", "jwks-rsa:0.24.2"],
+  "shipped_dependencies_npm": ["idtoken-verifier@2.2.4"],
+  "named_in_brief_docs_table_but_not_targets_npm": ["express-openid-connect@3.4.1", "@auth0/auth0-react@2.32.0"]
+}

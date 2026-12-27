@@ -1,0 +1,360 @@
+[
+ {
+  "package": "auth0-js",
+  "id": "GHSA-8qjv-jj2q-x832",
+  "aliases": [
+   "CVE-2026-42280"
+  ],
+  "published": "2026-05-06",
+  "severity": "HIGH",
+  "summary": "Auth.js SDK has Improper Permission Checking",
+  "fixed": [
+   "10.0.0"
+  ]
+ },
+ {
+  "package": "@auth0/nextjs-auth0",
+  "id": "GHSA-xq8m-7c5p-c2r6",
+  "aliases": [
+   "CVE-2026-40155"
+  ],
+  "published": "2026-04-21",
+  "severity": "MODERATE",
+  "summary": "Auth0 Next.js SDK has Improper Proxy Cache Lookup",
+  "fixed": [
+   "4.18.0"
+  ]
+ },
+ {
+  "package": "auth0/auth0-php",
+  "id": "GHSA-w3wc-44p4-m4j7",
+  "aliases": [
+   "CVE-2026-34236"
+  ],
+  "published": "2026-04-01",
+  "severity": "HIGH",
+  "summary": "Auth0 PHP SDK has Insufficient Entropy in Cookie Encryption",
+  "fixed": [
+   "8.19.0"
+  ]
+ },
+ {
+  "package": "auth0/auth0-php",
+  "id": "GHSA-j2vm-wrq3-f7gf",
+  "aliases": [
+   "CVE-2025-68129"
+  ],
+  "published": "2025-12-17",
+  "severity": "MODERATE",
+  "summary": "Auth0-PHP SDK has Improper Audience Validation",
+  "fixed": [
+   "8.18.0"
+  ]
+ },
+ {
+  "package": "@auth0/nextjs-auth0",
+  "id": "GHSA-mr6f-h57v-rpj5",
+  "aliases": [
+   "CVE-2025-67716"
+  ],
+  "published": "2025-12-10",
+  "severity": "LOW",
+  "summary": "Improper Validation of Query Parameters in Auth0 Next.js SDK",
+  "fixed": [
+   "4.13.0"
+  ]
+ },
+ {
+  "package": "@auth0/nextjs-auth0",
+  "id": "GHSA-wcgj-f865-c7j7",
+  "aliases": [
+   "CVE-2025-67490"
+  ],
+  "published": "2025-12-10",
+  "severity": "MODERATE",
+  "summary": "Improper Request Caching Lookup in the Auth0 Next.js SDK",
+  "fixed": [
+   "4.11.2",
+   "4.12.1"
+  ]
+ },
+ {
+  "package": "auth0/auth0-php",
+  "id": "GHSA-9mh6-g99m-ppcw",
+  "aliases": [
+   "CVE-2025-58769"
+  ],
+  "published": "2025-10-01",
+  "severity": "LOW",
+  "summary": "auth0-PHP SDK Does Not Properly Handle File Types in Bulk User Import",
+  "fixed": [
+   "8.17.0"
+  ]
+ },
+ {
+  "package": "@auth0/nextjs-auth0",
+  "id": "GHSA-f3fg-mf2q-fj3f",
+  "aliases": [
+   "CVE-2025-48947"
+  ],
+  "published": "2025-06-04",
+  "severity": "HIGH",
+  "summary": "NextJS-Auth0 SDK Vulnerable to CDN Caching of Session Cookies",
+  "fixed": [
+   "4.6.1"
+  ]
+ },
+ {
+  "package": "auth0/auth0-php",
+  "id": "GHSA-v9m8-9xxp-q492",
+  "aliases": [
+   "CVE-2025-48951"
+  ],
+  "published": "2025-06-04",
+  "severity": "CRITICAL",
+  "summary": "Auth0-PHP SDK Deserialization of Untrusted Data vulnerability",
+  "fixed": [
+   "8.3.1"
+  ]
+ },
+ {
+  "package": "auth0/auth0-php",
+  "id": "GHSA-g98g-r7gf-2r25",
+  "aliases": [
+   "CVE-2025-47275"
+  ],
+  "published": "2025-05-16",
+  "severity": "CRITICAL",
+  "summary": "Brute Force Authentication Tags of CookieStore Sessions in Auth0-PHP SDK",
+  "fixed": [
+   "8.14.0"
+  ]
+ },
+ {
+  "package": "@auth0/nextjs-auth0",
+  "id": "GHSA-pjr6-jx7r-j4r6",
+  "aliases": [
+   "CVE-2025-46344"
+  ],
+  "published": "2025-04-29",
+  "severity": "MODERATE",
+  "summary": "Auth0 NextJS SDK v4 Missing Session Invalidation",
+  "fixed": [
+   "4.5.1"
+  ]
+ },
+ {
+  "package": "jose",
+  "id": "GHSA-hhhv-q57g-882q",
+  "aliases": [
+   "CVE-2024-28176"
+  ],
+  "published": "2024-03-07",
+  "severity": "MODERATE",
+  "summary": "jose vulnerable to resource exhaustion via specifically crafted JWE with compressed plaintext",
+  "fixed": [
+   "4.15.5",
+   "2.0.7"
+  ]
+ },
+ {
+  "package": "jose",
+  "id": "GHSA-jv3g-j58f-9mq9",
+  "aliases": [
+   "CVE-2022-36083"
+  ],
+  "published": "2022-09-16",
+  "severity": "MODERATE",
+  "summary": "JOSE vulnerable to resource exhaustion via specifically crafted JWE",
+  "fixed": [
+   "1.28.2",
+   "2.0.6",
+   "3.20.4",
+   "4.9.2"
+  ]
+ },
+ {
+  "package": "auth0-lock",
+  "id": "GHSA-7ww6-75fj-jcj7",
+  "aliases": [
+   "CVE-2022-29172"
+  ],
+  "published": "2022-05-24",
+  "severity": "MODERATE",
+  "summary": "Cross-site Scripting in Auth0 Lock",
+  "fixed": [
+   "11.33.0"
+  ]
+ },
+ {
+  "package": "express-openid-connect",
+  "id": "GHSA-7p99-3798-f85c",
+  "aliases": [
+   "CVE-2022-24794"
+  ],
+  "published": "2022-03-31",
+  "severity": "HIGH",
+  "summary": "URL Redirection to Untrusted Site ('Open Redirect') in express-openid-connect",
+  "fixed": [
+   "2.7.2"
+  ]
+ },
+ {
+  "package": "@auth0/nextjs-auth0",
+  "id": "GHSA-2mqv-4j3r-vjvp",
+  "aliases": [
+   "CVE-2021-43812"
+  ],
+  "published": "2021-12-16",
+  "severity": "MODERATE",
+  "summary": "Open redirect in @auth0/nextjs-auth0",
+  "fixed": [
+   "1.6.2"
+  ]
+ },
+ {
+  "package": "express-openid-connect",
+  "id": "GHSA-7rg2-qxmf-hhx9",
+  "aliases": [
+   "CVE-2021-41246"
+  ],
+  "published": "2021-12-09",
+  "severity": "MODERATE",
+  "summary": "Session fixation in express-openid-connect",
+  "fixed": [
+   "2.5.2"
+  ]
+ },
+ {
+  "package": "@auth0/nextjs-auth0",
+  "id": "GHSA-954c-jjx6-cxv7",
+  "aliases": [
+   "CVE-2021-32702"
+  ],
+  "published": "2021-06-28",
+  "severity": "HIGH",
+  "summary": "Reflected XSS from the callback handler's error query parameter",
+  "fixed": [
+   "1.4.2"
+  ]
+ },
+ {
+  "package": "auth0-lock",
+  "id": "GHSA-jr3j-whm4-9wwm",
+  "aliases": [
+   "CVE-2021-32641"
+  ],
+  "published": "2021-06-04",
+  "severity": "HIGH",
+  "summary": "Reflected XSS when using flashMessages or languageDictionary",
+  "fixed": [
+   "11.30.1"
+  ]
+ },
+ {
+  "package": "jose",
+  "id": "GHSA-58f5-hfqc-jgch",
+  "aliases": [
+   "CVE-2021-29443"
+  ],
+  "published": "2021-04-19",
+  "severity": "MODERATE",
+  "summary": "Padding Oracle Attack due to Observable Timing Discrepancy in jose",
+  "fixed": [
+   "1.28.1",
+   "2.0.5",
+   "3.11.4"
+  ]
+ },
+ {
+  "package": "auth0-lock",
+  "id": "GHSA-6gg3-pmm7-97xc",
+  "aliases": [
+   "CVE-2020-15119"
+  ],
+  "published": "2020-08-19",
+  "severity": "LOW",
+  "summary": "DOM-based XSS in auth0-lock",
+  "fixed": [
+   "11.26.3"
+  ]
+ },
+ {
+  "package": "auth0-js",
+  "id": "GHSA-prfq-f66g-43mp",
+  "aliases": [
+   "CVE-2020-5263"
+  ],
+  "published": "2020-04-10",
+  "severity": "HIGH",
+  "summary": "Information disclosure through error object in auth0.js",
+  "fixed": [
+   "9.13.2"
+  ]
+ },
+ {
+  "package": "auth0-lock",
+  "id": "GHSA-w2pf-g6r8-pg22",
+  "aliases": [
+   "CVE-2019-20174"
+  ],
+  "published": "2020-01-31",
+  "severity": "MODERATE",
+  "summary": "auth0-lock vulnerable to XSS via unsanitized placeholder property",
+  "fixed": [
+   "11.21.0"
+  ]
+ },
+ {
+  "package": "Auth0.AuthenticationApi",
+  "id": "GHSA-c9cg-q8r2-xvjq",
+  "aliases": [
+   "CVE-2019-16929"
+  ],
+  "published": "2019-10-24",
+  "severity": "HIGH",
+  "summary": "Improper Authentication in Auth0.AuthenticationApi",
+  "fixed": [
+   "6.5.4"
+  ]
+ },
+ {
+  "package": "auth0-js",
+  "id": "GHSA-wv26-rj8c-4r33",
+  "aliases": [
+   "CVE-2018-6874"
+  ],
+  "published": "2018-11-06",
+  "severity": "HIGH",
+  "summary": "Cross-Site Request Forgery (CSRF) in Auth0",
+  "fixed": [
+   "9.0.0"
+  ]
+ },
+ {
+  "package": "auth0-js",
+  "id": "GHSA-wpq7-q8j4-72jg",
+  "aliases": [
+   "CVE-2018-7307"
+  ],
+  "published": "2018-03-07",
+  "severity": "HIGH",
+  "summary": "Auth0-js bypasses CSRF checks",
+  "fixed": [
+   "9.3.0"
+  ]
+ },
+ {
+  "package": "auth0-js",
+  "id": "GHSA-3rpr-mg43-xhq4",
+  "aliases": [
+   "CVE-2017-17068"
+  ],
+  "published": "2017-12-21",
+  "severity": "HIGH",
+  "summary": "auth0-js Privilege Escalation Vulnerability",
+  "fixed": [
+   "8.12.0"
+  ]
+ }
+]

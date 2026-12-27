@@ -1,0 +1,2 @@
+{ "name": "lab/php", "type": "project", "require": { "auth0/auth0-php": "9.9.0", "guzzlehttp/guzzle": "^7.4", "nyholm/psr7": "^1.8" },
+  "config": { "allow-plugins": { "php-http/discovery": true } } }

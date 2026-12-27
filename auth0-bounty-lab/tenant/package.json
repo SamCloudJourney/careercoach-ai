@@ -1,0 +1,1 @@
+{ "name": "auth0-lab-tenant", "private": true, "type": "module", "dependencies": { "jose": "6.1.3" } }

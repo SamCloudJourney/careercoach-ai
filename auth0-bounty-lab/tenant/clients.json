@@ -1,0 +1,10 @@
+{
+  "lab-next":  { "secret": "lab-only-next-secret-0000000000000000", "callbacks": ["https://app-next.test/auth/callback"], "logout": ["https://app-next.test"] },
+  "lab-php":   { "secret": "lab-only-php-secret-00000000000000000", "callbacks": ["https://app-php.test/callback"], "logout": ["https://app-php.test"] },
+  "lab-java":  { "secret": "lab-only-java-secret-0000000000000000", "callbacks": ["https://app-java.test/callback"], "logout": ["https://app-java.test"] },
+  "lab-net":   { "secret": "lab-only-net-secret-00000000000000000", "callbacks": ["https://app-net.test/callback"], "logout": ["https://app-net.test"] },
+  "lab-spa":   { "callbacks": ["https://app-spa.test/spa.html"], "origins": ["https://app-spa.test"], "logout": ["https://app-spa.test/spa.html"] },
+  "lab-lock":  { "callbacks": ["https://app-lock.test/lock.html", "https://app-lock.test/auth0js.html", "https://app-lock.test/popup-callback.html"], "origins": ["https://app-lock.test"], "logout": ["https://app-lock.test/lock.html"] },
+  "lab-rnweb": { "callbacks": ["https://app-rnweb.test", "https://app-rnweb.test/", "https://app-rnweb.test/rnweb.html"], "origins": ["https://app-rnweb.test"], "logout": ["https://app-rnweb.test"] },
+  "lab-other": { "secret": "lab-only-other-secret-000000000000000", "callbacks": ["https://evil.test/callback"], "origins": [], "logout": [] }
+}

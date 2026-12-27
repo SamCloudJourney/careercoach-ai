@@ -1,0 +1,6 @@
+{
+  "tenant-a.test": 4000, "tenant-b.test": 4000,
+  "evil.test": 4001,
+  "app-next.test": 4101, "app-php.test": 4102, "app-java.test": 4103, "app-net.test": 4104,
+  "app-spa.test": 4110, "app-lock.test": 4110, "app-rnweb.test": 4110
+}

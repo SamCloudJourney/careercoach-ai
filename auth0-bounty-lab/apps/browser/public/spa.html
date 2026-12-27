@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>auth0-spa-js</title>
+<button id=login>Log in</button><button id=silent>Silent</button><button id=logout>Log out</button><p id=sub></p><pre id=error></pre>
+<script src="/sdk/auth0-spa-js.js"></script>
+<script>
+// Options via query, kept for the tab: ?rt=1 refresh tokens, ?ls=1 localStorage cache, ?dpop=1 DPoP
+const o = new URLSearchParams(location.search); if (!o.has('state')) sessionStorage.lab = location.search;
+const opt = new URLSearchParams(sessionStorage.lab || '');
+const show = async c => { const u = await c.getUser(); sub.textContent = u ? u.sub : ''; };
+(async () => { try {
+  const c = window.client = new auth0.Auth0Client({ domain: 'tenant-a.test', clientId: 'lab-spa', useRefreshTokens: opt.has('rt'), useDpop: opt.has('dpop'),
+    cacheLocation: opt.has('ls') ? 'localstorage' : 'memory', authorizationParams: { redirect_uri: location.origin + '/spa.html' } });
+  login.onclick = () => c.loginWithRedirect(); logout.onclick = () => c.logout({ logoutParams: { returnTo: location.origin + '/spa.html' } });
+  silent.onclick = async () => { try { await c.getTokenSilently({ cacheMode: 'off' }); await show(c); document.title = 'silent-ok'; } catch (e) { error.textContent = e.error + ': ' + e.message; } };
+  if (o.has('state') && (o.has('code') || o.has('error'))) { window.result = await c.handleRedirectCallback(); history.replaceState({}, '', '/spa.html'); }
+  await show(c);
+} catch (e) { error.textContent = (e.error || e.name) + ': ' + e.message; } document.body.dataset.ready = 1; })();
+</script>

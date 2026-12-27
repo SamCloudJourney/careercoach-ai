@@ -1,0 +1,3 @@
+<!doctype html><script src="/sdk/auth0.min.js"></script><script>
+new auth0.WebAuth({ domain: 'tenant-a.test', clientID: 'lab-lock', redirectUri: location.href.split('#')[0], responseType: 'token id_token' }).popup.callback();
+</script>

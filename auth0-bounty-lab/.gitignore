@@ -1,0 +1,14 @@
+# Everything fetched, built or generated
+/src
+/run/
+node_modules/
+vendor/
+.next/
+next-env.d.ts
+**/bin/
+**/obj/
+**/target/
+apps/browser/public/sdk/
+# Unreported research output. The program does not allow disclosure: never commit.
+/notes/private/
+/findings/

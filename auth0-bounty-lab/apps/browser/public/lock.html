@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Lock</title><button id=login>Open Lock</button><p id=sub></p><pre id=error></pre>
+<script src="/sdk/lock.min.js"></script>
+<script>
+const lock = window.lock = new Auth0Lock('lab-lock', 'tenant-a.test', { auth: { redirectUrl: location.origin + '/lock.html', responseType: 'token id_token', params: { scope: 'openid profile email' } } });
+lock.on('authenticated', r => { window.result = r; sub.textContent = r.idTokenPayload.sub; });
+lock.on('authorization_error', e => error.textContent = (e.error || e.code) + ': ' + (e.errorDescription || e.error_description || e.description));
+login.onclick = () => lock.show();
+</script>

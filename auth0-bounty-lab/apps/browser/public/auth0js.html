@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>auth0.js</title><button id=login>Redirect</button><button id=popup>Popup</button><button id=silent>checkSession</button><p id=sub></p><pre id=error></pre>
+<script src="/sdk/auth0.min.js"></script>
+<script>
+const wa = window.wa = new auth0.WebAuth({ domain: 'tenant-a.test', clientID: 'lab-lock', redirectUri: location.origin + '/auth0js.html', responseType: 'token id_token', scope: 'openid profile email' });
+const done = (e, r) => { if (e) return error.textContent = (e.error || e.code) + ': ' + (e.errorDescription || e.error_description || e.description); if (r) { window.result = r; sub.textContent = r.idTokenPayload.sub; } };
+login.onclick = () => wa.authorize(); silent.onclick = () => wa.checkSession({}, done);
+popup.onclick = () => wa.popup.authorize({ redirectUri: location.origin + '/popup-callback.html' }, done);
+if (location.hash) wa.parseHash(done);
+</script>

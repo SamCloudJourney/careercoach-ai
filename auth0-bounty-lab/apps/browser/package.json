@@ -1,0 +1,4 @@
+{ "name": "lab-browser", "private": true, "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@auth0/auth0-spa-js": "2.32.0", "auth0-js": "10.3.0", "auth0-lock": "15.0.2",
+    "react-native-auth0": "6.2.1", "react": "^19.2.1", "react-dom": "^19.2.1", "react-native-web": "^0.21.0", "esbuild": "^0.25.0" } }
