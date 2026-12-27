@@ -72,11 +72,12 @@ function takeFault(t, client_id) {
   if (f.left !== '*' && --f.left <= 0) faults.delete(k);
   return f.name;
 }
+let ttl = 3600; // access token lifetime reported to clients, set through the control API
 async function tokens(t, client_id, u, { nonce, scope = 'openid profile email', audience, org, jkt, offline } = {}) {
   const at = await new jose.SignJWT({ scope, azp: client_id, ...(jkt ? { cnf: { jkt } } : {}) }).setProtectedHeader({ alg: 'RS256', typ: 'at+jwt', kid: t.kid })
     .setIssuer(t.iss).setSubject(u.sub).setAudience([audience || `${t.iss}userinfo`]).setIssuedAt().setExpirationTime('1h').setJti(rnd(9)).sign(t.key);
   t.access.set(at, { u, client_id });
-  const r = { access_token: at, scope, expires_in: 3600, token_type: jkt ? 'DPoP' : 'Bearer' };
+  const r = { access_token: at, scope, expires_in: ttl, token_type: jkt ? 'DPoP' : 'Bearer' };
   const fault = takeFault(t, client_id);
   if (/\bopenid\b/.test(scope) && fault !== 'no_id_token') r.id_token = await idToken(t, client_id, u, { nonce, org, fault, access_token: at });
   if (offline || /\boffline_access\b/.test(scope)) { r.refresh_token = 'rt_' + rnd(); t.refresh.set(r.refresh_token, { client_id, u, scope, audience, org, jkt }); }
@@ -214,7 +215,8 @@ http.createServer(async (req, res) => {
   const json = o => res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(o));
   switch (url.pathname) {
     case '/faults': if (req.method === 'POST') { if (!(b.name in FAULTS)) return res.writeHead(400).end('unknown fault'); faults.set(`${t.host} ${b.client_id}`, { name: b.name, left: b.times ?? 1 }); } return json({ available: FAULTS, active: Object.fromEntries(faults) });
-    case '/clear': faults.clear(); return json({});
+    case '/clear': faults.clear(); ttl = 3600; return json({});
+    case '/ttl': if (Number.isInteger(b.seconds) && b.seconds > 0) ttl = b.seconds; return json({ ttl });
     case '/log': { const n = +url.searchParams.get('n') || 50, ev = url.searchParams.get('ev'); return json(log.filter(e => !ev || e.ev === ev).slice(-n)); }
     case '/mint': return json({ token: await idToken(t, b.client_id, USERS[b.user || 'alice'], b) });
     case '/logout-token': { const p = { iss: t.iss, aud: b.client_id, sub: USERS[b.user || 'alice'].sub, sid: 'sid-' + (b.user || 'alice'), iat: now(), exp: now() + 120, jti: rnd(9), events: { 'http://schemas.openid.net/event/backchannel-logout': {} }, ...b.claims };
