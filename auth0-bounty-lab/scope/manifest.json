@@ -14,7 +14,7 @@
   ],
   "shipped_dependencies_git": [
     { "dir": "auth0-auth-js", "repo": "auth0/auth0-auth-js", "tag": "auth0-auth-js-v1.19.0", "used_by": "auth0-spa-js" },
-    { "dir": "auth0.android", "repo": "auth0/Auth0.Android", "tag": "4.3.2", "used_by": "react-native-auth0" },
+    { "dir": "auth0.android", "repo": "auth0/Auth0.Android", "tag": "4.3.1", "used_by": "react-native-auth0" },
     { "dir": "auth0.swift", "repo": "auth0/Auth0.swift", "tag": "3.3.1", "used_by": "react-native-auth0" },
     { "dir": "jwtdecode.swift", "repo": "auth0/JWTDecode.swift", "tag": "4.0.0", "used_by": "react-native-auth0" },
     { "dir": "simplekeychain", "repo": "auth0/SimpleKeychain", "tag": "1.3.0", "used_by": "react-native-auth0" }
